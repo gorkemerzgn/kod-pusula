@@ -261,6 +261,45 @@ Bu belge, **KodPusula** projesinin geliştirilmesi sürecinde yapay zekâ aracı
 
 ---
 
+### Prompt 6 — Ana Sayfa Tasarımının Modernleştirilmesi
+
+- **Tarih:** 29.12.2026
+- **Kullanılan Araç:** Google Antigravity
+- **Amaç:** Diğer 3 sayfaya, JavaScript mantığına, arka yüze ve veritabanına dokunmadan yalnızca Ana Sayfayı (`templates/index.html`) iki sütunlu modern hero, koyu lacivert dinamik sayaç kartı ve 3 özellik kartı düzenine taşımak; ardından `screenshots/01_ana_sayfa.png` ekran görüntüsünü yenilemek.
+
+**Promptun Tam Metni:**
+> Sadece Ana Sayfa (`templates/index.html`) tasarımını modernleştir ve daha dengeli hâle getir. Diğer sayfalara (`base.html`, `icerikler.html`, `ekle.html`, `hakkinda.html`), `static/script.js`, `app.py`, `seed.py` ve `data/site.db` dosyalarına KESİNLİKLE dokunma.
+>
+> Yeni CSS kurallarını yalnızca `home-` önekli sınıflara yazıp `static/style.css` dosyasının sonuna ekle ki diğer 3 sayfanın görünümü tek piksel bile değişmesin.
+>
+> İstediğim yeni Ana Sayfa düzeni:
+> 1. **Dış kapsayıcı:** Mevcut büyük tek beyaz kutuyu ve üstündeki kalın lacivert çizgiyi kaldır; genişliği rahat kullanan temiz, açık bir iki sütunlu hero ızgarası (`grid`, ör. `1.35fr 0.85fr`) yap.
+> 2. **Sol sütun (tanıtım ve aksiyonlar):**
+>    - Üstte küçük ve şık bir etiket: `YAZILIM VE YAPAY ZEKÂ ARAÇLARI KATALOĞU`
+>    - Daha büyük, güçlü bir `KodPusula` ana başlığı
+>    - Altında kısa tanıtım paragrafı (ferah satır aralığıyla)
+>    - Hedef kitle cümlesini gri büyük kutu yerine solda ince mavi çizgili sade bir vurgu satırı olarak göster
+>    - En altta yan yana `İçerikleri İncele →` (dolu mavi ana buton) ve `Yeni Araç Ekle` (ince çerçeveli ikincil buton)
+> 3. **Sağ sütun (öne çıkan dinamik sayaç kartı):**
+>    - Üst menüyle uyumlu koyu lacivert şık bir vurgu kartı oluştur (arka planda harici görsel/CDN kullanmadan saf CSS ile çok hafif geometrik ızgara veya ışık efekti olabilir).
+>    - İçinde sade bir inline SVG pusula/kod ikonu, kocaman ve net **`{{ toplam_icerik }}`** sayısı, altında `"Kayıtlı Araç"` başlığı ve küçük alt bilgi olarak `"SQLite veritabanından dinamik olarak yüklenir"` yazsın.
+> 4. **Alt satır (3 eşit özellik kartı):**
+>    - Hero bölümünün altında yan yana 3 sade, beyaz, ince çerçeveli küçük özellik kartı olsun (diğer içeriklerden kopya araç ismi/veri gömme; sadece sitenin özelliklerini anlat):
+>      - **Anlık Başlık Arama:** Türkçe harf ve boşluk duyarsız canlı filtreleme
+>      - **Kalıcı SQLite Kaydı:** Yeni eklenen araçlar sunucu yeniden başlasa da korunur
+>      - **Sade REST API:** `GET` ve `POST` uçlarıyla dinamik veri akışı
+>
+> Kurallar ve doğrulama:
+> - Tüm zorunlu ögeler (`KodPusula`, 1 cümle hedef kitle, kısa tanıtım, dinamik `{{ toplam_icerik }}`, İçerikler linki) eksiksiz kalsın.
+> - `390×844` mobil genişlikte her şey tek sütuna sorunsuz düşsün ve `scrollWidth <= innerWidth` olsun; diğer 3 sayfanın da bozulmadığını doğrula.
+> - `:focus-visible` klavye odak stilleri belirgin kalsın.
+> - Flask sunucusunu yeniden başlat (gerekirse) ve `http://127.0.0.1:5000` adresini çalışır bırak; şimdilik **commit, push veya ekran görüntüsü güncellemesi yapma**, önce tarayıcıda yenileyip ben bakacağım.
+
+- **Alınan Yanıtın Özeti:** Yalnızca `templates/index.html` güncellendi ve `static/style.css` sonuna `home-` önekli sınıflar eklendi; diğer sayfalara, `static/script.js`, `app.py`, `seed.py` ve `data/site.db` dosyalarına dokunulmadı. Masaüstü (`1280×800`) 2 sütun hero + 3 özellik kartı düzeni ile `390×844` mobil genişlikte 4 sayfanın tamamında tek sütun akış ve `0` yatay taşma doğrulandı. Canlı tarayıcı incelemesinin ardından eski `screenshots/01_ana_sayfa.png` silinerek `1280×900` çözünürlükte yeni Ana Sayfa ekran görüntüsü oluşturuldu.
+- **Karar ve Gerekçe:** **Kabul.** Önceki tek sütunlu hero kartının masaüstü genişlikte sağ tarafta boşluk bırakması nedeniyle daha dengeli iki sütunlu vitrine geçildi; izole `home-` sınıflarıyla diğer 3 sayfa korunduğu, `390×844` mobil erişilebilirlik korunduğu ve ardından `01_ana_sayfa.png` görseli `1280×900` olarak yenilendiği için kabul edildi.
+
+---
+
 ## 2. Kod Açıklamaları (Kendi Sözlerimle)
 
 ### Açıklama 1 — Olay Dinleyicisi (`addEventListener`) Ne Yapıyor?

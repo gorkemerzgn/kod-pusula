@@ -3,26 +3,74 @@
 {% block title %}Ana Sayfa | KodPusula{% endblock %}
 
 {% block content %}
-<section class="hero">
-    <p class="hero-eyebrow">Yazılım ve Yapay Zekâ Araçları Kataloğu</p>
-    <h1>KodPusula</h1>
-    <p class="hero-audience">
-        <strong>Hedef Kitle:</strong> Çalışma hızını artırmak isteyen yazılım öğrencileri ve yeni başlayan geliştiriciler.
-    </p>
-    <p class="hero-description">
-        Kodlama, tasarım, diyagram çizimi, API testi ve not alma süreçlerinde işini kolaylaştıran
-        seçkin yazılım ve yapay zekâ araçlarını tek bir yerde keşfet. Başlığa göre anlık arama yap
-        veya kendi önerdiğin araçları kataloğa kalıcı olarak ekle.
-    </p>
-
-    <div class="stats-card" aria-label="Katalog istatistiği">
-        <span class="stats-label">Veritabanındaki Toplam İçerik</span>
-        <strong class="stats-value" id="toplam-icerik-sayisi">{{ toplam_icerik }}</strong>
+<section class="home-hero" aria-labelledby="home-baslik">
+    <div class="home-intro">
+        <p class="home-eyebrow">YAZILIM VE YAPAY ZEKÂ ARAÇLARI KATALOĞU</p>
+        <h1 id="home-baslik" class="home-title">KodPusula</h1>
+        <p class="home-description">
+            Kodlama, tasarım, diyagram çizimi, API testi ve not alma süreçlerinde üretkenliğini artıran
+            seçkin yazılım ve yapay zekâ araçlarını tek bir yerde keşfet. Başlığa göre anlık arama yap
+            veya kendi önerdiğin araçları kataloğa kalıcı olarak ekle.
+        </p>
+        <p class="home-audience">
+            <strong>Hedef Kitle:</strong> Çalışma hızını artırmak isteyen yazılım öğrencileri ve yeni başlayan geliştiriciler.
+        </p>
+        <div class="home-actions">
+            <a class="btn btn-primary home-btn-primary" href="{{ url_for('icerikler') }}">
+                <span>İçerikleri İncele</span>
+                <span class="home-btn-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="btn btn-secondary home-btn-secondary" href="{{ url_for('ekle') }}">Yeni Araç Ekle</a>
+        </div>
     </div>
 
-    <div class="hero-actions">
-        <a class="btn btn-primary" href="{{ url_for('icerikler') }}">İçerikleri İncele</a>
-        <a class="btn btn-secondary" href="{{ url_for('ekle') }}">Yeni Araç Ekle</a>
-    </div>
+    <aside class="home-stat-card" aria-label="Katalog istatistiği">
+        <div class="home-stat-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <circle cx="12" cy="12" r="9.5"></circle>
+                <polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3 15.8 8.2"></polygon>
+            </svg>
+        </div>
+        <strong class="home-stat-number" id="toplam-icerik-sayisi">{{ toplam_icerik }}</strong>
+        <p class="home-stat-title">Kayıtlı Araç</p>
+        <p class="home-stat-caption">SQLite veritabanından dinamik olarak yüklenir</p>
+    </aside>
+</section>
+
+<section class="home-features" aria-label="Öne çıkan özellikler">
+    <article class="home-feature-card">
+        <div class="home-feature-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+            </svg>
+        </div>
+        <h2 class="home-feature-title">Anlık Başlık Arama</h2>
+        <p class="home-feature-text">Türkçe harf ve boşluk duyarsız canlı filtreleme</p>
+    </article>
+
+    <article class="home-feature-card">
+        <div class="home-feature-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <ellipse cx="12" cy="6" rx="8" ry="3"></ellipse>
+                <path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"></path>
+                <path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"></path>
+            </svg>
+        </div>
+        <h2 class="home-feature-title">Kalıcı SQLite Kaydı</h2>
+        <p class="home-feature-text">Yeni eklenen araçlar sunucu yeniden başlasa da korunur</p>
+    </article>
+
+    <article class="home-feature-card">
+        <div class="home-feature-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <polyline points="8 6 2 12 8 18"></polyline>
+                <polyline points="16 6 22 12 16 18"></polyline>
+                <line x1="14" y1="4" x2="10" y2="20"></line>
+            </svg>
+        </div>
+        <h2 class="home-feature-title">Sade REST API</h2>
+        <p class="home-feature-text"><code>GET</code> ve <code>POST</code> uçlarıyla dinamik veri akışı</p>
+    </article>
 </section>
 {% endblock %}
