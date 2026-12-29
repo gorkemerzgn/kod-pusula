@@ -1,1 +1,733 @@
-/* KodPusula ortak stil dosyası iskeleti */
+/* ==========================================================================
+   KodPusula - Ortak Stil Dosyası
+   Açık tema, lacivert + mavi palet, 390 px mobil uyum ve klavye erişimi
+   ========================================================================== */
+
+:root {
+    --bg-page: #f4f6fa;
+    --bg-surface: #ffffff;
+    --bg-subtle: #edf3fc;
+
+    --navy-900: #0f2544;
+    --navy-800: #183661;
+    --blue-600: #1d5fd6;
+    --blue-700: #164db2;
+    --blue-100: #e6f0fe;
+    --blue-200: #c7dcfb;
+
+    --text-primary: #132033;
+    --text-secondary: #43536b;
+    --text-on-dark: #ffffff;
+    --text-on-dark-muted: #dbe6f7;
+
+    --border: #d5dfec;
+    --border-strong: #b4c5dc;
+
+    --error-bg: #fef2f2;
+    --error-border: #f87171;
+    --error-text: #991b1b;
+
+    --success-bg: #ecfdf5;
+    --success-border: #4ade80;
+    --success-text: #14532d;
+
+    --focus-ring: #1d5fd6;
+    --focus-ring-light: #93c5fd;
+
+    --shadow-sm: 0 1px 2px rgba(15, 37, 68, 0.06);
+    --shadow-md: 0 6px 18px rgba(15, 37, 68, 0.08);
+
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+
+    --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono",
+        monospace;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    color: var(--text-primary);
+    background-color: var(--bg-page);
+}
+
+h1,
+h2,
+h3,
+p,
+li,
+a,
+span,
+label,
+code {
+    overflow-wrap: anywhere;
+}
+
+h1,
+h2,
+h3 {
+    margin-top: 0;
+    color: var(--navy-900);
+    line-height: 1.25;
+}
+
+p {
+    margin-top: 0;
+}
+
+code {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    padding: 0.12rem 0.38rem;
+    border-radius: 4px;
+    background-color: var(--bg-subtle);
+    color: var(--navy-800);
+    border: 1px solid var(--blue-200);
+}
+
+/* Klavye erişilebilirliği - görünür odak stilleri */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+/* Genel kapsayıcı */
+.container {
+    width: 100%;
+    max-width: 1040px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+}
+
+/* ==========================================================================
+   Ortak Başlık ve Menü
+   ========================================================================== */
+
+.site-header {
+    background-color: var(--navy-900);
+    color: var(--text-on-dark);
+    border-bottom: 3px solid var(--blue-600);
+    box-shadow: var(--shadow-sm);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    padding-block: 0.85rem;
+}
+
+.brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text-on-dark);
+    text-decoration: none;
+    padding: 0.25rem 0.35rem;
+    border-radius: var(--radius-sm);
+}
+
+.brand:hover {
+    color: var(--focus-ring-light);
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.site-nav a {
+    color: var(--text-on-dark-muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 0.45rem 0.85rem;
+    border-radius: var(--radius-sm);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.site-nav a:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: var(--text-on-dark);
+}
+
+.site-nav a[aria-current="page"] {
+    background-color: #ffffff;
+    color: var(--navy-900);
+    font-weight: 700;
+}
+
+.site-header a:focus-visible {
+    outline: 3px solid var(--focus-ring-light);
+    outline-offset: 2px;
+}
+
+/* Ana içerik ve alt bilgi */
+.site-main {
+    flex: 1;
+    padding-block: 1.75rem 2.25rem;
+}
+
+.site-footer {
+    background-color: var(--bg-surface);
+    border-top: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    padding-block: 1rem;
+    text-align: center;
+}
+
+.site-footer p {
+    margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Ortak Sayfa Başlığı ve Düğmeler
+   ========================================================================== */
+
+.page-header {
+    margin-bottom: 1.25rem;
+}
+
+.page-header h1 {
+    font-size: 1.75rem;
+    margin-bottom: 0.35rem;
+}
+
+.page-subtitle {
+    margin-bottom: 0;
+    color: var(--text-secondary);
+    max-width: 68ch;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1.15rem;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid transparent;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease,
+        color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-primary {
+    background-color: var(--blue-600);
+    border-color: var(--blue-600);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: var(--blue-700);
+    border-color: var(--blue-700);
+}
+
+.btn-primary:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background-color: var(--bg-surface);
+    border-color: var(--border-strong);
+    color: var(--navy-900);
+}
+
+.btn-secondary:hover {
+    background-color: var(--bg-subtle);
+    border-color: var(--blue-600);
+    color: var(--blue-700);
+}
+
+/* ==========================================================================
+   Ana Sayfa (Hero ve İstatistik)
+   ========================================================================== */
+
+.hero {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--navy-900);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    box-shadow: var(--shadow-md);
+}
+
+.hero-eyebrow {
+    display: inline-block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--blue-700);
+    background-color: var(--blue-100);
+    border: 1px solid var(--blue-200);
+    border-radius: 999px;
+    padding: 0.25rem 0.75rem;
+    margin-bottom: 0.85rem;
+}
+
+.hero h1 {
+    font-size: 2.25rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.9rem;
+}
+
+.hero-audience {
+    background-color: var(--bg-subtle);
+    border-left: 4px solid var(--blue-600);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 0.8rem 1rem;
+    margin-bottom: 1rem;
+    max-width: 68ch;
+    color: var(--navy-900);
+}
+
+.hero-description {
+    color: var(--text-secondary);
+    max-width: 68ch;
+    margin-bottom: 1.5rem;
+    font-size: 1.02rem;
+}
+
+.stats-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.15rem;
+    background-color: var(--navy-900);
+    color: var(--text-on-dark);
+    border-radius: var(--radius-md);
+    padding: 0.9rem 1.35rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.stats-label {
+    font-size: 0.92rem;
+    color: var(--text-on-dark-muted);
+    font-weight: 500;
+}
+
+.stats-value {
+    font-size: 1.85rem;
+    font-weight: 800;
+    line-height: 1;
+    color: #ffffff;
+    background-color: var(--blue-600);
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-sm);
+    min-width: 2.6rem;
+    text-align: center;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+/* ==========================================================================
+   İçerikler Sayfası (Arama Paneli ve Kart Izgarası)
+   ========================================================================== */
+
+.search-panel {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.15rem 1.25rem;
+    margin-bottom: 1.25rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.search-field label {
+    display: block;
+    font-weight: 600;
+    color: var(--navy-900);
+    margin-bottom: 0.45rem;
+}
+
+.search-controls {
+    display: flex;
+    align-items: stretch;
+    gap: 0.65rem;
+}
+
+.search-controls input[type="text"] {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.result-count {
+    margin-top: 0.75rem;
+    margin-bottom: 0;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--navy-800);
+}
+
+.empty-state {
+    background-color: var(--bg-surface);
+    border: 1.5px dashed var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 2rem 1.25rem;
+    text-align: center;
+    color: var(--text-secondary);
+    margin-bottom: 1.25rem;
+}
+
+.empty-state p {
+    margin-bottom: 0;
+    font-weight: 500;
+    color: var(--navy-800);
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+}
+
+.card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--blue-600);
+    border-radius: var(--radius-md);
+    padding: 1.15rem 1.25rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover {
+    border-color: var(--blue-200);
+    border-top-color: var(--navy-900);
+    box-shadow: var(--shadow-md);
+}
+
+.card-title {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--navy-900);
+    margin-bottom: 0.5rem;
+}
+
+.card-description {
+    font-size: 0.94rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    flex: 1;
+}
+
+.card-meta {
+    margin-top: auto;
+    margin-bottom: 0;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--bg-subtle);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+}
+
+.meta-label {
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.meta-value {
+    display: inline-block;
+    background-color: var(--blue-100);
+    color: var(--navy-800);
+    border: 1px solid var(--blue-200);
+    border-radius: 999px;
+    padding: 0.18rem 0.65rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+/* ==========================================================================
+   Form Alanları ve Ekle Sayfası (Kompakt, Önizleme ile Tek Kareye Uygun)
+   ========================================================================== */
+
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 0.58rem 0.8rem;
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background-color: #ffffff;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.96rem;
+    line-height: 1.45;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="text"]::placeholder,
+textarea::placeholder {
+    color: #6b7c93;
+}
+
+input[type="text"]:hover,
+textarea:hover {
+    border-color: var(--navy-800);
+}
+
+input[type="text"]:focus,
+textarea:focus {
+    border-color: var(--blue-600);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 82px;
+}
+
+.form-section {
+    max-width: 680px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.35rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.content-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.form-group label {
+    font-size: 0.93rem;
+    font-weight: 600;
+    color: var(--navy-900);
+}
+
+.required-mark {
+    color: #b91c1c;
+    font-weight: 700;
+}
+
+.form-actions {
+    padding-top: 0.2rem;
+}
+
+/* Durum / Bildirim Mesajları (script.js sınıflarıyla birebir uyumlu) */
+.status-message {
+    margin-top: 0.9rem;
+    padding: 0.7rem 0.95rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    border-left-width: 4px;
+    font-size: 0.93rem;
+    font-weight: 600;
+}
+
+.status-error {
+    background-color: var(--error-bg);
+    border-color: var(--error-border);
+    color: var(--error-text);
+}
+
+.status-success {
+    background-color: var(--success-bg);
+    border-color: var(--success-border);
+    color: var(--success-text);
+}
+
+/* Son Eklenen İçerik Önizleme Alanı */
+.preview-section {
+    max-width: 680px;
+    margin-top: 1.15rem;
+    padding: 1.1rem 1.25rem;
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--blue-200);
+    border-radius: var(--radius-md);
+}
+
+.preview-section h2 {
+    font-size: 1.05rem;
+    margin-bottom: 0.75rem;
+    color: var(--navy-900);
+}
+
+.preview-card-wrapper .card {
+    box-shadow: none;
+}
+
+.preview-actions {
+    margin-top: 0.85rem;
+    margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Hakkında Sayfası
+   ========================================================================== */
+
+.about-section {
+    max-width: 760px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.about-block {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.4rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.about-block h2 {
+    font-size: 1.2rem;
+    margin-bottom: 0.55rem;
+}
+
+.about-block p:last-child {
+    margin-bottom: 0;
+}
+
+.about-list {
+    margin: 0;
+    padding-left: 1.25rem;
+    color: var(--text-primary);
+}
+
+.about-list li + li {
+    margin-top: 0.45rem;
+}
+
+.student-note {
+    margin-top: 0.25rem;
+    margin-bottom: 0;
+    padding: 0.75rem 1rem;
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--blue-200);
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--navy-800);
+}
+
+/* ==========================================================================
+   Mobil Düzen (390 px ve altı dâhil sıfır yatay taşma)
+   ========================================================================== */
+
+@media (max-width: 640px) {
+    .container {
+        padding-inline: 0.9rem;
+    }
+
+    .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.55rem;
+        padding-block: 0.75rem;
+    }
+
+    .site-nav {
+        width: 100%;
+        gap: 0.35rem;
+    }
+
+    .site-nav a {
+        font-size: 0.88rem;
+        padding: 0.4rem 0.65rem;
+    }
+
+    .site-main {
+        padding-block: 1.25rem 1.75rem;
+    }
+
+    .hero {
+        padding: 1.25rem 1rem;
+    }
+
+    .hero h1 {
+        font-size: 1.75rem;
+    }
+
+    .stats-card {
+        width: 100%;
+        justify-content: space-between;
+        padding: 0.8rem 1rem;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .hero-actions .btn,
+    .form-actions .btn,
+    .preview-actions .btn {
+        width: 100%;
+    }
+
+    .page-header h1 {
+        font-size: 1.45rem;
+    }
+
+    .search-panel,
+    .form-section,
+    .preview-section,
+    .about-block {
+        padding: 1rem;
+    }
+
+    .search-controls {
+        flex-direction: column;
+    }
+
+    .search-controls .btn {
+        width: 100%;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+}
