@@ -1,1 +1,7 @@
--- KodPusula SQLite veritabanı şeması (2. aşamada tanımlanacaktır).
+CREATE TABLE IF NOT EXISTS icerik (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    baslik TEXT NOT NULL,
+    aciklama TEXT NOT NULL,
+    bilgi TEXT,
+    olusturma TEXT DEFAULT CURRENT_TIMESTAMP
+);
