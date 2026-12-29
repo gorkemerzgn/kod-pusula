@@ -3,6 +3,61 @@
 {% block title %}Ekle | KodPusula{% endblock %}
 
 {% block content %}
-<h1>Yeni Araç Ekle</h1>
-<p>Ekle sayfası iskeleti.</p>
+<section class="page-header">
+    <h1>Yeni İçerik Ekle</h1>
+    <p class="page-subtitle">
+        Faydalı bulduğun bir yazılım veya yapay zekâ aracını kataloğa ekle; kayıt SQLite veritabanına kalıcı olarak kaydedilir.
+    </p>
+</section>
+
+<section class="form-section">
+    <form id="ekle-formu" class="content-form" novalidate>
+        <div class="form-group">
+            <label for="baslik">Başlık <span class="required-mark" aria-hidden="true">*</span></label>
+            <input
+                type="text"
+                id="baslik"
+                name="baslik"
+                required
+                placeholder="Örn. Cursor – Yapay Zekâ Kod Editörü"
+                autocomplete="off"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="bilgi">Kullanım Alanı</label>
+            <input
+                type="text"
+                id="bilgi"
+                name="bilgi"
+                placeholder="Örn. Kod Asistanı, Not Alma, Tasarım"
+                autocomplete="off"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="aciklama">Açıklama</label>
+            <textarea
+                id="aciklama"
+                name="aciklama"
+                rows="4"
+                placeholder="Aracın ne işe yaradığını ve hangi işleri hızlandırdığını kısaca yazın..."
+            ></textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" id="kaydet-btn" class="btn btn-primary">Kaydet</button>
+        </div>
+    </form>
+
+    <div id="form-mesaj" class="status-message" aria-live="polite" hidden></div>
+</section>
+
+<section id="son-eklenen-bolumu" class="preview-section" aria-labelledby="son-eklenen-baslik" hidden>
+    <h2 id="son-eklenen-baslik">Son Eklenen İçerik</h2>
+    <div id="son-eklenen-kart" class="preview-card-wrapper"></div>
+    <p class="preview-actions">
+        <a class="btn btn-secondary" href="{{ url_for('icerikler') }}">İçerikler Sayfasına Git</a>
+    </p>
+</section>
 {% endblock %}

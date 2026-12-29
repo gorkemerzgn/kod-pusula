@@ -5,19 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}KodPusula{% endblock %}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
 </head>
 <body>
-    <header>
-        <nav aria-label="Ana menü">
-            <a href="{{ url_for('index') }}">Ana Sayfa</a>
-            <a href="{{ url_for('icerikler') }}">İçerikler</a>
-            <a href="{{ url_for('ekle') }}">Ekle</a>
-            <a href="{{ url_for('hakkinda') }}">Hakkında</a>
-        </nav>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="{{ url_for('index') }}">KodPusula</a>
+            <nav class="site-nav" aria-label="Ana menü">
+                <a href="{{ url_for('index') }}" {% if request.endpoint == 'index' %}aria-current="page"{% endif %}>Ana Sayfa</a>
+                <a href="{{ url_for('icerikler') }}" {% if request.endpoint == 'icerikler' %}aria-current="page"{% endif %}>İçerikler</a>
+                <a href="{{ url_for('ekle') }}" {% if request.endpoint == 'ekle' %}aria-current="page"{% endif %}>Ekle</a>
+                <a href="{{ url_for('hakkinda') }}" {% if request.endpoint == 'hakkinda' %}aria-current="page"{% endif %}>Hakkında</a>
+            </nav>
+        </div>
     </header>
-    <main>
+
+    <main id="ana-icerik" class="container site-main">
         {% block content %}{% endblock %}
     </main>
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 KodPusula &middot; Yazılım ve Yapay Zekâ Araçları Kataloğu</p>
+        </div>
+    </footer>
 </body>
 </html>

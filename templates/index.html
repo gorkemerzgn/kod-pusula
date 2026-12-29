@@ -3,6 +3,26 @@
 {% block title %}Ana Sayfa | KodPusula{% endblock %}
 
 {% block content %}
-<h1>KodPusula</h1>
-<p>Ana sayfa iskeleti. Toplam kayıtlı araç: {{ toplam_icerik }}</p>
+<section class="hero">
+    <p class="hero-eyebrow">Yazılım ve Yapay Zekâ Araçları Kataloğu</p>
+    <h1>KodPusula</h1>
+    <p class="hero-audience">
+        <strong>Hedef Kitle:</strong> Çalışma hızını artırmak isteyen yazılım öğrencileri ve yeni başlayan geliştiriciler.
+    </p>
+    <p class="hero-description">
+        Kodlama, tasarım, diyagram çizimi, API testi ve not alma süreçlerinde işini kolaylaştıran
+        seçkin yazılım ve yapay zekâ araçlarını tek bir yerde keşfet. Başlığa göre anlık arama yap
+        veya kendi önerdiğin araçları kataloğa kalıcı olarak ekle.
+    </p>
+
+    <div class="stats-card" aria-label="Katalog istatistiği">
+        <span class="stats-label">Veritabanındaki Toplam İçerik</span>
+        <strong class="stats-value" id="toplam-icerik-sayisi">{{ toplam_icerik }}</strong>
+    </div>
+
+    <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ url_for('icerikler') }}">İçerikleri İncele</a>
+        <a class="btn btn-secondary" href="{{ url_for('ekle') }}">Yeni Araç Ekle</a>
+    </div>
+</section>
 {% endblock %}

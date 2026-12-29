@@ -3,6 +3,46 @@
 {% block title %}Hakkında | KodPusula{% endblock %}
 
 {% block content %}
-<h1>Hakkında</h1>
-<p>Hakkında sayfası iskeleti.</p>
+<section class="page-header">
+    <h1>Hakkında</h1>
+    <p class="page-subtitle">KodPusula'nın ortaya çıkış amacı ve ziyaretçilere sağladığı katkılar.</p>
+</section>
+
+<section class="about-section">
+    <article class="about-block">
+        <h2>Konuyu Seçme Gerekçesi</h2>
+        <p>
+            Yazılım öğrenme ve proje geliştirme sürecinde kod editörlerinden yapay zekâ asistanlarına,
+            arayüz tasarım araçlarından not alma uygulamalarına kadar çok sayıda farklı araç bulunuyor.
+            Yeni başlayan geliştiriciler ve yazılım öğrencileri için bu araçlar arasında hangisinin hangi
+            ihtiyaca karşılık geldiğini hızlıca görmek her zaman kolay olmuyor. KodPusula, günlük
+            üretkenliği artıran temel araçları sade, aranabilir ve genişletilebilir bir katalogda toplamak
+            amacıyla seçildi.
+        </p>
+    </article>
+
+    <article class="about-block">
+        <h2>Site Ziyaretçiye Nasıl Yardımcı Olur?</h2>
+        <ul class="about-list">
+            <li>Kodlama, tasarım, diyagram, API testi ve öğrenme araçlarını kısa açıklamaları ve kullanım alanlarıyla tek ekranda sunar.</li>
+            <li>İçerikler sayfasındaki canlı başlık araması sayesinde istenen araca saniyeler içinde ulaşılmasını sağlar.</li>
+            <li>Ekle formu aracılığıyla yeni keşfedilen araçların kalıcı olarak veritabanına eklenmesine ve kataloğun güncel tutulmasına olanak tanır.</li>
+        </ul>
+    </article>
+
+    <article class="about-block">
+        <h2>Kullanılan Teknolojiler</h2>
+        <p>
+            Uygulama arka yüzde <strong>Python 3</strong>, <strong>Flask</strong> ve <strong>SQLite</strong>;
+            ön yüzde ise semantik <strong>HTML5</strong>, ortak <strong>CSS3</strong> ve çerçevesiz
+            <strong>JavaScript (Vanilla JS)</strong> kullanılarak geliştirilmiştir. İçerikler sayfa koduna
+            gömülmez; <code>GET /api/icerikler</code> ve <code>POST /api/icerikler</code> uçları üzerinden
+            dinamik olarak okunup yazılır.
+        </p>
+    </article>
+
+    <p class="student-note">
+        Görkem Erözgün – Bartın Üniversitesi Bilgisayar Programcılığı (BPR201)
+    </p>
+</section>
 {% endblock %}

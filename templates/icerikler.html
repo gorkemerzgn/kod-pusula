@@ -3,6 +3,35 @@
 {% block title %}İçerikler | KodPusula{% endblock %}
 
 {% block content %}
-<h1>İçerikler</h1>
-<p>İçerikler sayfası iskeleti.</p>
+<section class="page-header">
+    <h1>İçerikler</h1>
+    <p class="page-subtitle">
+        Katalogdaki yazılım ve yapay zekâ araçlarını başlığa göre anlık olarak filtreleyebilirsin.
+    </p>
+</section>
+
+<section class="search-panel" role="search" aria-label="İçerik arama">
+    <div class="search-field">
+        <label for="arama-kutusu">Başlığa göre ara</label>
+        <div class="search-controls">
+            <input
+                type="text"
+                id="arama-kutusu"
+                name="arama"
+                placeholder="Örn. Figma, Öğrenme, Çizim..."
+                autocomplete="off"
+            >
+            <button type="button" id="temizle-btn" class="btn btn-secondary">Temizle</button>
+        </div>
+    </div>
+    <p id="sonuc-sayaci" class="result-count" aria-live="polite">İçerikler yükleniyor...</p>
+</section>
+
+<p id="yukleme-hatasi" class="status-message status-error" role="alert" hidden></p>
+
+<div id="bos-sonuc" class="empty-state" role="status" hidden>
+    <p>Aradığınız başlıkla eşleşen bir içerik bulunamadı.</p>
+</div>
+
+<section id="icerik-listesi" class="card-grid" aria-label="İçerik kartları"></section>
 {% endblock %}
