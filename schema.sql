@@ -1,0 +1,1 @@
+-- KodPusula SQLite veritabanı şeması (2. aşamada tanımlanacaktır).
